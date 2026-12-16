@@ -1,0 +1,10 @@
+# Active when the app runs with the "postgres" profile.
+# The defaults match docker-compose.yml and are for local development only.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/stockflow}
+    username: ${DB_USER:stockflow}
+    password: ${DB_PASSWORD:stockflow}
+  h2:
+    console:
+      enabled: false

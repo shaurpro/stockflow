@@ -1,0 +1,10 @@
+# Local PostgreSQL for the "postgres" profile. Not meant for production.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: stockflow
+      POSTGRES_USER: stockflow
+      POSTGRES_PASSWORD: stockflow
+    ports:
+      - "5432:5432"

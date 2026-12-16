@@ -1,0 +1,56 @@
+### Run these from top to bottom on a freshly started app.
+
+### 1. Create a product (gets id 1)
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{"sku": "PEN-01", "name": "Blue pen"}
+
+### 2. Put 5 units in Delhi
+PUT http://localhost:8080/warehouses/1/stock
+Content-Type: application/json
+
+{"productId": 1, "quantity": 5}
+
+### 3. Put 10 units in Mumbai
+PUT http://localhost:8080/warehouses/2/stock
+Content-Type: application/json
+
+{"productId": 1, "quantity": 10}
+
+### 4. Order 12 units: 10 come from Mumbai and 2 from Delhi (201)
+POST http://localhost:8080/orders
+Content-Type: application/json
+Idempotency-Key: demo-1
+
+{"items": [{"productId": 1, "quantity": 12}]}
+
+### 5. Same request again: the same order comes back (200) and stock does not change
+POST http://localhost:8080/orders
+Content-Type: application/json
+Idempotency-Key: demo-1
+
+{"items": [{"productId": 1, "quantity": 12}]}
+
+### 6. Only 3 units are left
+GET http://localhost:8080/products/1/stock
+
+### 7. Ordering 4 is refused (409)
+POST http://localhost:8080/orders
+Content-Type: application/json
+Idempotency-Key: demo-2
+
+{"items": [{"productId": 1, "quantity": 4}]}
+
+### 8. Read the order
+GET http://localhost:8080/orders/1
+
+### 9. Cancel it: all 15 units are available again
+POST http://localhost:8080/orders/1/cancel
+
+### 10. Invalid quantity (400)
+POST http://localhost:8080/orders
+Content-Type: application/json
+Idempotency-Key: demo-3
+
+{"items": [{"productId": 1, "quantity": 0}]}

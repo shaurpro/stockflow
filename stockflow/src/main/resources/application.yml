@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: stockflow
+  datasource:
+    # In-memory database: data is lost when the app stops.
+    # LOCK_TIMEOUT (ms) is how long a transaction waits for a locked row.
+    url: jdbc:h2:mem:stockflow;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always   # run schema.sql and data.sql at startup
+  h2:
+    console:
+      enabled: true  # browse tables at http://localhost:8080/h2-console
